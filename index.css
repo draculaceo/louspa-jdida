@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F6F0;
+  --color-sand: #E9E2D6;
+  --color-olive: #454C38;
+  --color-olive-dark: #363C2B;
+  --color-charcoal: #292923;
+  --color-muted: #5E5B52;
+  --color-gold: #B59A6A;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-sans-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F8F6F0;
+    color: #292923;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-sans-ar);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] .font-editorial {
+    font-family: var(--font-serif-ar);
+    letter-spacing: 0 !important;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #454C38;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
