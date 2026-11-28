@@ -19,11 +19,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check project structure
+        run: |
+          for f in index.html package.json vite.config.ts src/main.tsx src/App.tsx src/config/siteConfig.ts public/sitemap.xml public/robots.txt; do
+            test -f "$f" || { echo "::error::Missing file or wrong folder: $f"; exit 1; }
+          done
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
       - run: npm run build
+
+      - name: Check build output
+        run: |
+          for f in dist/index.html dist/sitemap.xml dist/robots.txt; do
+            test -f "$f" || { echo "::error::Build output missing: $f"; exit 1; }
+          done
+          grep -q "<loc>https://louspa.ma/</loc>" dist/sitemap.xml || { echo "::error::sitemap.xml must contain https://louspa.ma/"; exit 1; }
+          grep -q "Sitemap: https://louspa.ma/sitemap.xml" dist/robots.txt || { echo "::error::robots.txt must reference the sitemap"; exit 1; }
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

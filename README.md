@@ -1,26 +1,16 @@
-# Lou Spa Hammam Massage — El Jadida
+# Lou Spa Hammam Massage — El Jadida (https://louspa.ma/)
 
-React + Vite + Tailwind site, ready for GitHub Pages.
+React + Vite + Tailwind. Deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
-## Deploy on GitHub Pages
-1. Push this project to a GitHub repo (branch `main`).
-2. Repo → **Settings → Pages → Source: GitHub Actions**.
-3. Push again (or run the workflow from the **Actions** tab). The site appears at
-   `https://USERNAME.github.io/REPO-NAME/`.
-
-### Custom domain
-The site uses **https://louspa.ma/**. The canonical URL is in `index.html`;
-`public/sitemap.xml` and `public/robots.txt` are static files with the same domain.
-
-## After going live (Morocco / El Jadida SEO)
-- Add the site in **Google Search Console** and submit `/sitemap.xml`.
-- Put the website URL on your **Google Business Profile** (Lou Spa Hammam Massage, El Jadida).
-- Keep name, address and phone identical everywhere (site, Google Maps, Facebook, Instagram).
-
-## Local
+## Repo layout (must stay exactly like this)
 ```
-npm install
-npm run dev
+.github/workflows/deploy.yml
+public/ (sitemap.xml, robots.txt, CNAME, assets/images/*.jpeg)
+src/ (App.tsx, main.tsx, index.css, components/, config/, utils/)
+index.html  package.json  tsconfig.json  vite.config.ts
 ```
-Business info (phone, hours, address, texts) is in `src/config/siteConfig.ts`.
-If you change them, also update the JSON-LD block in `index.html`.
+The workflow checks this structure and shows a clear error in the Actions tab if a file is in the wrong place.
+
+## Settings
+- Settings → Pages → Source: **GitHub Actions**; Custom domain: **louspa.ma**; Enforce HTTPS: on.
+- Business info and texts: `src/config/siteConfig.ts`. If phone/hours/address change, also update the JSON-LD block in `index.html`.
